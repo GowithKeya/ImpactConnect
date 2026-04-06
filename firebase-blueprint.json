@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform, either an NGO or a Volunteer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ngo", "volunteer", "pending"] },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A task created by an NGO for volunteers.",
+      "type": "object",
+      "properties": {
+        "ngoId": { "type": "string", "description": "UID of the NGO that created the task" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "category": { "type": "string", "enum": ["Food", "Health", "Education", "Shelter", "Other"] },
+        "urgency": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "requiredVolunteers": { "type": "number" },
+        "registeredVolunteers": { "type": "array", "items": { "type": "string", "description": "UIDs of registered volunteers" } },
+        "status": { "type": "string", "enum": ["Pending", "Ongoing", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ngoId", "title", "description", "location", "category", "urgency", "requiredVolunteers", "registeredVolunteers", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Stores tasks created by NGOs."
+    }
+  }
+}
